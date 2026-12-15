@@ -1,213 +1,147 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142238">
 <title>KING MARKET</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6fa;color:#172033;font-family:Arial,sans-serif}
-header{background:#10264a;color:white;padding:20px}
-header h1{margin:0;color:#e8b84d}
-header p{margin:7px 0}
-nav{display:flex;gap:8px;padding:12px;flex-wrap:wrap}
-button{background:#10264a;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer}
-select,input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
-main{padding:14px;max-width:650px;margin:auto}
-.card{background:white;padding:15px;border-radius:12px;margin:12px 0;box-shadow:0 2px 8px #ddd}
-.product{background:white;padding:12px;border-radius:12px;margin:12px 0}
-.product img{width:100%;max-height:220px;object-fit:cover;border-radius:8px}
-.price{color:#13843d;font-size:21px;font-weight:bold}
-.hidden{display:none}
-footer{text-align:center;padding:20px;color:#777}
+:root{--navy:#142238;--navy2:#203652;--gold:#f5bd4b;--cream:#fff8e9;--bg:#f3f5f8;--ink:#172235;--muted:#687589;--line:#e4e9f0;--green:#16764d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:17px 16px 18px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #10203330}
+.top{max-width:960px;margin:auto}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:900;letter-spacing:.5px}.crown{color:var(--gold);font-size:29px}.tag{font-size:12px;color:#c7d2df;margin:1px 0 13px 39px}
+.searchwrap{position:relative}.searchwrap span{position:absolute;left:13px;top:10px;font-size:19px}.search{width:100%;border:0;border-radius:13px;padding:13px 14px 13px 42px;font:inherit;font-size:14px;outline:none}
+main{max-width:960px;margin:auto;padding:16px}.hero{background:linear-gradient(115deg,#fff0cb,#fff);border:1px solid #f0dfb9;border-radius:19px;padding:18px;display:flex;justify-content:space-between;gap:10px;align-items:center}.hero h1{font-size:20px;margin:0 0 6px}.hero p{font-size:13px;line-height:1.55;color:#647084;margin:0;max-width:570px}.heroicon{font-size:54px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.btn{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:#30230a}.secondary{background:#e8edf4;color:#27384e}.outline{background:white;border:1px solid var(--line);color:#34445a}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 9px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:8px 13px;font:inherit;font-size:12px;color:#46546a;cursor:pointer}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 11px}.heading h2{font-size:18px;margin:0}.muted{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 7px #17223508}.photo{height:145px;background:#edf1f5;display:flex;align-items:center;justify-content:center;font-size:43px;color:#a5afbd;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:11px}.pname{font-weight:800;font-size:14px;line-height:1.35}.price{font-size:16px;font-weight:900;color:var(--green);margin:6px 0}.shop{font-size:12px;font-weight:700;color:#44536a}.address,.desc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px;overflow-wrap:anywhere}.cardactions{display:flex;gap:7px;margin-top:10px}.call{flex:1;text-align:center;background:#e7f5ed;color:#176642;border-radius:9px;padding:8px 5px;text-decoration:none;font-size:12px;font-weight:800}.detail{flex:1;text-align:center;background:#eef2f7;color:#304158;border:0;border-radius:9px;padding:8px 5px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+form,.panel{display:none;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}.show{display:block!important}form h2,.panel h2{margin:0 0 12px;font-size:18px}label{display:block;font-size:12px;font-weight:800;margin:11px 0 5px}input,textarea,select{width:100%;border:1px solid #d9e0e9;border-radius:10px;padding:11px;font:inherit;font-size:13px;background:white;color:var(--ink)}textarea{min-height:66px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formactions{display:flex;gap:8px;margin-top:14px}.hint{font-size:11px;line-height:1.5;color:var(--muted);margin-top:10px}.empty{grid-column:1/-1;background:white;border:1px dashed #cbd4df;border-radius:16px;padding:26px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;padding:25px 12px 35px;color:#7a8595;font-size:11px}.modal{display:none;position:fixed;inset:0;background:#0c1729a8;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:white;border-radius:18px;max-width:440px;width:100%;padding:17px;max-height:85vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eef1f5;border-radius:50%;width:34px;height:34px;font-size:18px}.dialog img{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:10px 0}
+@media(min-width:650px){main{padding:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:175px}.hero{padding:22px}.hero h1{font-size:23px}}
+@media(max-width:390px){.row2{grid-template-columns:1fr}.heroicon{font-size:40px}.brand{font-size:21px}}
+#accountGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#142238,#294565)}
+.account-card{width:100%;max-width:430px;background:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 55px #0004}
+.account-brand{text-align:center;font-size:25px;font-weight:900;color:var(--navy);margin-bottom:8px}.account-card h1{font-size:20px;margin:12px 0 6px}.account-card p{font-size:13px;color:var(--muted);line-height:1.6}.account-card .btn{width:100%;margin-top:12px}.choice-row{display:flex;gap:10px}.choice-row .btn{flex:1}.account-note{font-size:11px!important;margin-top:15px}
+#appShell{display:none}
 </style>
 </head>
 <body>
-
-<header>
-<h1>👑 KING MARKET</h1>
-<p id="tagline">আপনার এলাকার কেনাবেচার বাজার</p>
-</header>
-
-<nav>
-<select id="lang" onchange="changeLang()">
-<option value="bn">বাংলা</option>
-<option value="en">English</option>
-<option value="hi">हिन्दी</option>
-</select>
-<button onclick="showHome()" id="homeBtn">হোম</button>
-<button onclick="showForm()" id="sellBtn">পণ্য পোস্ট করুন</button>
-</nav>
-
+<section id="accountGate"><div class="account-card">
+ <div class="account-brand">♛ KING MARKET</div>
+ <div id="phoneStep"><h1>মোবাইল নম্বর দিয়ে প্রবেশ করুন</h1><p>আপনার ফোন নম্বর লিখুন।</p><label for="accountPhone">মোবাইল নম্বর</label><input id="accountPhone" type="tel" inputmode="numeric" maxlength="15" placeholder="১০ সংখ্যার মোবাইল নম্বর"><button class="btn primary" id="continuePhone">এগিয়ে যান</button></div>
+ <div id="roleStep" hidden><h1>আপনি কি দোকানদার?</h1><p>আপনার উত্তর অনুযায়ী অ্যাকাউন্ট তৈরি হবে।</p><div class="choice-row"><button class="btn secondary" id="customerChoice">না</button><button class="btn primary" id="sellerChoice">হ্যাঁ</button></div></div>
+ <div id="sellerStep" hidden><h1>দোকানদারের অ্যাকাউন্ট</h1><p>দোকানের তথ্য দিন। এরপর আপনি পণ্যের ছবি, দাম ও বিবরণ পোস্ট করতে পারবেন।</p><label for="ownerName">আপনার নাম</label><input id="ownerName" maxlength="70" placeholder="আপনার নাম"><label for="sellerShopName">দোকানের নাম</label><input id="sellerShopName" maxlength="70" placeholder="দোকানের নাম"><label for="sellerAddress">দোকানের ঠিকানা</label><textarea id="sellerAddress" maxlength="220" placeholder="সম্পূর্ণ ঠিকানা"></textarea><button class="btn primary" id="createSeller">দোকানদার অ্যাকাউন্ট খুলুন</button></div>
+ <p class="account-note">এই সংস্করণে নম্বরটি এই ডিভাইসে সংরক্ষিত হবে। SMS OTP যাচাই এখনো যুক্ত করা হয়নি।</p>
+ </div></section>
+<div id="appShell">
+<header><div class="top">
+ <div class="brand"><span class="crown">♛</span> KING MARKET</div>
+ <div class="tag">আপনার এলাকার দোকান ও পণ্যের ঠিকানা</div>
+ <div class="searchwrap"><span>⌕</span><input id="search" class="search" placeholder="পণ্য, দোকান বা এলাকা খুঁজুন..."></div>
+</div></header>
 <main>
-<section id="home">
-<div class="card">
-<h3 id="searchTitle">পণ্য খুঁজুন</h3>
-<input id="search" placeholder="পণ্যের নাম লিখুন..." oninput="render()">
-</div>
-<h3 id="listTitle">সাম্প্রতিক পণ্য</h3>
-<div id="products"></div>
-</section>
-
-<section id="form" class="card hidden">
-<h2 id="formTitle">নতুন পণ্য পোস্ট করুন</h2>
-<input id="shop" placeholder="দোকানের নাম">
-<input id="name" placeholder="পণ্যের নাম">
-<input id="price" type="number" placeholder="পণ্যের দাম">
-<input id="phone" type="tel" placeholder="ফোন নম্বর">
-<input id="address" placeholder="দোকানের ঠিকানা">
-<textarea id="details" placeholder="পণ্যের বিবরণ"></textarea>
-<label>পণ্যের ছবি</label>
-<input id="photo" type="file" accept="image/*">
-<button onclick="addProduct()" id="postBtn">পোস্ট করুন</button>
-</section>
+ <section class="hero"><div><h1>দেখুন, পছন্দ করুন, দোকান থেকে কিনুন</h1><p>দোকানদার পণ্যের ছবি, দাম ও ঠিকানা দেবেন। আপনি পণ্য দেখে দোকানে গিয়ে কিনতে পারবেন অথবা দোকানে ফোন করতে পারবেন।</p></div><div class="heroicon">🛍️</div></section>
+ <div class="toolbar"><button class="btn primary" id="addOpen">＋ পণ্যের বিজ্ঞাপন দিন</button><button class="btn secondary" id="allBtn">সব পণ্য</button></div>
+ <form id="addForm">
+  <h2>দোকানের পণ্য যোগ করুন</h2>
+  <label>পণ্যের নাম *</label><input id="name" required maxlength="70" placeholder="যেমন: স্কুল ব্যাগ">
+  <div class="row2"><div><label>দাম (₹) *</label><input id="price" required type="number" min="0" placeholder="যেমন: ৫৫০"></div><div><label>বিভাগ</label><select id="category"><option>অন্যান্য</option><option>মোবাইল ও ইলেকট্রনিক্স</option><option>পোশাক</option><option>জুতা ও ব্যাগ</option><option>বাড়ির জিনিস</option><option>খাবার</option><option>বই ও স্টেশনারি</option><option>সাইকেল ও যানবাহন</option></select></div></div>
+  <label>দোকানের নাম *</label><input id="shop" required maxlength="70" placeholder="দোকানের নাম">
+  <label>দোকানের সম্পূর্ণ ঠিকানা *</label><textarea id="address" required maxlength="220" placeholder="দোকান নম্বর, রাস্তা, এলাকা, শহর"></textarea>
+  <div class="row2"><div><label>ফোন নম্বর</label><input id="phone" inputmode="tel" maxlength="20" placeholder="যোগাযোগের নম্বর"></div><div><label>পণ্যের ছবি</label><input id="photo" type="file" accept="image/*"></div></div>
+  <label>গান / অডিও (ঐচ্ছিক, মোবাইল Gallery থেকে)</label><input id="audio" type="file" accept="audio/*">
+  <label>গানের ক্লিপের দৈর্ঘ্য</label><select id="audioSeconds"><option value="5">৫ সেকেন্ড</option><option value="10" selected>১০ সেকেন্ড</option></select>
+  <div class="hint">ছবি ও অডিও বেছে নিতে পারবেন। পোস্টে সর্বোচ্চ ৫ বা ১০ সেকেন্ডের ক্লিপ বাজবে।</div>
+  <label>পণ্যের বিবরণ</label><textarea id="desc" maxlength="250" placeholder="রং, সাইজ বা অন্যান্য তথ্য (ঐচ্ছিক)"></textarea>
+  <div class="formactions"><button class="btn primary" type="submit">বিজ্ঞাপন প্রকাশ করুন</button><button class="btn secondary" type="button" id="cancel">বাতিল</button></div>
+  <div class="hint">ছবি, দাম ও ঠিকানা ঠিক আছে কি না দেখে প্রকাশ করুন। এই ডেমোতে তথ্য শুধু এই ডিভাইসের ব্রাউজারে সেভ হয়।</div>
+ </form>
+ <div class="heading"><h2>দোকানের পণ্য</h2><span class="muted" id="count"></span></div>
+ <div class="categories" id="categories"></div>
+ <section class="grid" id="products"></section>
+ <section class="panel" id="about"><h2>KING MARKET সম্পর্কে</h2><p class="muted">এটি স্থানীয় দোকানের পণ্য ও ঠিকানা দেখানোর অ্যাপের নমুনা। এখানে অনলাইন কেনাকাটা, অর্ডার বা পেমেন্ট করা হয় না। ক্রেতা দোকানে গিয়ে সরাসরি কেনাকাটা করবেন।</p></section>
 </main>
-
-<footer>© KING MARKET</footer>
-
+<footer>♛ KING MARKET<br>স্থানীয় দোকানকে খুঁজে পান সহজে</footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><strong>পণ্যের বিস্তারিত</strong><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
 <script>
-const words={
-bn:{
-tag:"আপনার এলাকার কেনাবেচার বাজার",home:"হোম",
-sell:"পণ্য পোস্ট করুন",search:"পণ্য খুঁজুন",
-searchHint:"পণ্যের নাম লিখুন...",list:"সাম্প্রতিক পণ্য",
-form:"নতুন পণ্য পোস্ট করুন",shop:"দোকানের নাম",
-name:"পণ্যের নাম",price:"পণ্যের দাম",
-phone:"ফোন নম্বর",address:"দোকানের ঠিকানা",
-details:"পণ্যের বিবরণ",post:"পোস্ট করুন",
-contact:"ফোন করুন",empty:"এখনো কোনো পণ্য পোস্ট হয়নি"
-},
-en:{
-tag:"Your Local Shopping Marketplace",home:"Home",
-sell:"Post Product",search:"Find Products",
-searchHint:"Search products...",list:"Latest Products",
-form:"Post a New Product",shop:"Shop Name",
-name:"Product Name",price:"Product Price",
-phone:"Phone Number",address:"Shop Address",
-details:"Product Description",post:"Publish",
-contact:"Call Seller",empty:"No products posted yet"
-},
-hi:{
-tag:"आपका स्थानीय खरीदारी बाजार",home:"होम",
-sell:"उत्पाद पोस्ट करें",search:"उत्पाद खोजें",
-searchHint:"उत्पाद खोजें...",list:"नए उत्पाद",
-form:"नया उत्पाद पोस्ट करें",shop:"दुकान का नाम",
-name:"उत्पाद का नाम",price:"कीमत",
-phone:"फोन नंबर",address:"दुकान का पता",
-details:"उत्पाद का विवरण",post:"पोस्ट करें",
-contact:"फोन करें",empty:"अभी कोई उत्पाद नहीं है"
-}
-};
-
-function changeLang(){
-let l=document.getElementById("lang").value;
-let w=words[l];
-document.getElementById("tagline").innerText=w.tag;
-document.getElementById("homeBtn").innerText=w.home;
-document.getElementById("sellBtn").innerText=w.sell;
-document.getElementById("searchTitle").innerText=w.search;
-document.getElementById("search").placeholder=w.searchHint;
-document.getElementById("listTitle").innerText=w.list;
-document.getElementById("formTitle").innerText=w.form;
-["shop","name","price","phone","address","details"].forEach(id=>{
-document.getElementById(id).placeholder=w[id];
-});
-document.getElementById("postBtn").innerText=w.post;
-render();
-}
-
-function showHome(){
-document.getElementById("home").classList.remove("hidden");
-document.getElementById("form").classList.add("hidden");
-}
-
-function showForm(){
-document.getElementById("home").classList.add("hidden");
-document.getElementById("form").classList.remove("hidden");
-}
-
-function getProducts(){
-return JSON.parse(localStorage.getItem("kingProducts")||"[]");
-}
-
-function addProduct(){
-let shop=document.getElementById("shop").value.trim();
-let name=document.getElementById("name").value.trim();
-let price=document.getElementById("price").value;
-let phone=document.getElementById("phone").value.trim();
-let address=document.getElementById("address").value.trim();
-let details=document.getElementById("details").value;
-let file=document.getElementById("photo").files[0];
-
-if(!shop||!name||!price||!phone||!address){
-alert("সব প্রয়োজনীয় তথ্য পূরণ করুন");
-return;
-}
-
-function save(photo){
-let products=getProducts();
-products.unshift({shop,name,price,phone,address,details,photo});
-localStorage.setItem("kingProducts",JSON.stringify(products));
-document.querySelectorAll("#form input:not([type=file]),#form textarea").forEach(x=>x.value="");
-document.getElementById("photo").value="";
-alert("পণ্য পোস্ট হয়েছে!");
-render();
-showHome();
-}
-
-if(file){
-let reader=new FileReader();
-reader.onload=()=>save(reader.result);
-reader.readAsDataURL(file);
-}else{
-save("");
-}
-}
-
+const sample=[
+{id:1,name:"স্কুল ব্যাগ",price:"৫৫০",category:"জুতা ও ব্যাগ",shop:"বন্ধু স্টোর",address:"স্টেশন রোড, কলকাতা",phone:"",desc:"প্রতিদিন ব্যবহারের জন্য সুন্দর স্কুল ব্যাগ।",emoji:"🎒"},
+{id:2,name:"হেডফোন",price:"৭৯৯",category:"মোবাইল ও ইলেকট্রনিক্স",shop:"মোবাইল কর্নার",address:"বাজার মোড়, কলকাতা",phone:"",desc:"তারযুক্ত হেডফোন।",emoji:"🎧"},
+{id:3,name:"শাড়ি",price:"১২০০",category:"পোশাক",shop:"মা বস্ত্রালয়",address:"মেইন রোড, কলকাতা",phone:"",desc:"নতুন ডিজাইনের শাড়ি।",emoji:"🥻"}
+];
+let products=JSON.parse(localStorage.getItem("km_products")||"null")||sample;
+let selected="সব";
+const cats=["সব","মোবাইল ও ইলেকট্রনিক্স","পোশাক","জুতা ও ব্যাগ","বাড়ির জিনিস","খাবার","বই ও স্টেশনারি","সাইকেল ও যানবাহন","অন্যান্য"];
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("km_products",JSON.stringify(products))}catch(e){alert("ছবিটি খুব বড়। ছোট ছবি দিয়ে আবার চেষ্টা করুন।")}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCats(){$("categories").innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="chip"+(selected===c?" active":"");b.textContent=c;b.onclick=()=>{selected=c;renderCats();render()};$("categories").appendChild(b)})}
 function render(){
-let l=document.getElementById("lang").value;
-let w=words[l];
-let q=document.getElementById("search").value.toLowerCase();
-let items=getProducts().filter(p=>
-(p.name+" "+p.shop+" "+p.address).toLowerCase().includes(q)
-);
-let box=document.getElementById("products");
-box.innerHTML="";
-if(!items.length){
-box.innerHTML="<div class='card'>"+w.empty+"</div>";
-return;
+ const q=$("search").value.trim().toLocaleLowerCase();
+ const found=products.filter(p=>(selected==="সব"||p.category===selected)&&[p.name,p.shop,p.address,p.category].join(" ").toLocaleLowerCase().includes(q));
+ $("count").textContent=found.length+"টি পণ্য";
+ $("products").innerHTML="";
+ if(!found.length){$("products").innerHTML='<div class="empty">এই নামে কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</div>';return}
+ found.forEach(p=>{
+  const el=document.createElement("article");el.className="card";
+  const pic=p.image?'<img src="'+p.image+'" alt="পণ্যের ছবি">':(p.emoji||"🛍️");
+  const phone=p.phone?'<a class="call" href="tel:'+esc(p.phone.replace(/[^0-9+]/g,""))+'">☎ ফোন করুন</a>':'<span class="call">দোকানে যোগাযোগ</span>';
+  el.innerHTML='<div class="photo">'+pic+'</div><div class="info"><div class="pname"></div><div class="price"></div><div class="shop"></div><div class="address"></div><div class="cardactions">'+phone+'<button class="detail">বিস্তারিত</button></div></div>';
+  el.querySelector(".pname").textContent=p.name;el.querySelector(".price").textContent="₹ "+p.price;el.querySelector(".shop").textContent=p.shop;el.querySelector(".address").textContent="📍 "+p.address;
+  el.querySelector(".detail").onclick=()=>showDetail(p);
+  $("products").appendChild(el);
+ });
 }
-items.forEach(p=>{
-let div=document.createElement("div");
-div.className="product";
-if(p.photo){
-let img=document.createElement("img");
-img.src=p.photo;
-div.appendChild(img);
+function showDetail(p){
+ $("modalBody").innerHTML="";
+ if(p.image){let img=document.createElement("img");img.src=p.image;img.alt=p.name;$("modalBody").appendChild(img)}
+ if(p.audio){const audio=document.createElement("audio");audio.controls=true;audio.preload="metadata";audio.src=p.audio;audio.style.width="100%";audio.style.margin="10px 0";const limit=p.audioSeconds||10;audio.addEventListener("timeupdate",()=>{if(audio.currentTime>=limit){audio.pause();audio.currentTime=0}});const label=document.createElement("p");label.className="muted";label.textContent="🎵 অডিও ক্লিপ · সর্বোচ্চ "+limit+" সেকেন্ড";$("modalBody").append(label);$("modalBody").append(audio)}
+ const h=document.createElement("h3");h.textContent=p.name;$("modalBody").appendChild(h);
+ const lines=["দাম: ₹ "+p.price,"বিভাগ: "+(p.category||"অন্যান্য"),"দোকান: "+p.shop,"ঠিকানা: "+p.address,p.desc||""];
+ lines.filter(Boolean).forEach(t=>{let d=document.createElement("p");d.className="muted";d.textContent=t;$("modalBody").appendChild(d)});
+ if(p.phone){let a=document.createElement("a");a.className="btn primary";a.style.display="inline-block";a.href="tel:"+p.phone.replace(/[^0-9+]/g,"");a.textContent="☎ দোকানে ফোন করুন";$("modalBody").appendChild(a)}
+ $("modal").classList.add("show");
 }
-let title=document.createElement("h3");
-title.textContent=p.name;
-div.appendChild(title);
-let price=document.createElement("div");
-price.className="price";
-price.textContent="₹"+p.price;
-div.appendChild(price);
-let info=document.createElement("p");
-info.textContent=p.shop+" • "+p.address;
-div.appendChild(info);
-let desc=document.createElement("p");
-desc.textContent=p.details||"";
-div.appendChild(desc);
-let a=document.createElement("a");
-a.href="tel:"+p.phone;
-a.textContent=w.contact+" : "+p.phone;
-a.style.color="#10264a";
-div.appendChild(a);
-box.appendChild(div);
-});
-}
-render();
+$("addOpen").onclick=()=>{$("addForm").classList.add("show");$("addForm").scrollIntoView({behavior:"smooth",block:"start"})};
+$("cancel").onclick=()=>{$("addForm").classList.remove("show");$("addForm").reset()};
+$("allBtn").onclick=()=>{$("search").value="";selected="সব";renderCats();render()};
+$("search").addEventListener("input",render);
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+$("addForm").onsubmit=e=>{
+ e.preventDefault();
+ const file=$("photo").files[0];
+ const audioFile=$("audio").files[0];
+ const seconds=Number($("audioSeconds").value||10);
+ const add=(image,audio)=>{
+  products.unshift({id:Date.now(),name:$("name").value.trim(),price:$("price").value,category:$("category").value,shop:$("shop").value.trim(),address:$("address").value.trim(),phone:$("phone").value.trim(),desc:$("desc").value.trim(),image,audio,audioSeconds:seconds,emoji:"🛍️"});
+  save();selected="সব";renderCats();render();$("addForm").reset();$("addForm").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"});
+ };
+ const readAudio=image=>{
+  if(!audioFile){add(image,null);return}
+  if(audioFile.size>3*1024*1024){alert("৩ MB-এর ছোট অডিও ফাইল বেছে নিন।");return}
+  const ar=new FileReader();ar.onload=()=>add(image,ar.result);ar.readAsDataURL(audioFile);
+ };
+ if(file){if(file.size>2*1024*1024){alert("অনুগ্রহ করে ২ MB-এর ছোট ছবি বেছে নিন।");return}const reader=new FileReader();reader.onload=()=>readAudio(reader.result);reader.readAsDataURL(file)}else readAudio(null);
+};
+renderCats();render();
+
+// অ্যাকাউন্ট ও পোস্টের অনুমতি
+let currentAccount=JSON.parse(localStorage.getItem("km_account")||"null");
+function enterMarket(account){currentAccount=account;localStorage.setItem("km_account",JSON.stringify(account));$("accountGate").style.display="none";$("appShell").style.display="block";applyRole();render()}
+function applyRole(){const seller=currentAccount?.role==="seller";$("addOpen").style.display=seller?"inline-block":"none";if(!seller){$("addForm").classList.remove("show")}}
+$("continuePhone").onclick=()=>{const phone=$("accountPhone").value.replace(/\D/g,"");if(phone.length<10||phone.length>15){alert("সঠিক মোবাইল নম্বর লিখুন।");return}currentAccount={phone};$("phoneStep").hidden=true;$("roleStep").hidden=false};
+$("customerChoice").onclick=()=>enterMarket({phone:currentAccount.phone,role:"customer"});
+$("sellerChoice").onclick=()=>{$("roleStep").hidden=true;$("sellerStep").hidden=false};
+$("createSeller").onclick=()=>{const name=$("ownerName").value.trim(),shop=$("sellerShopName").value.trim(),address=$("sellerAddress").value.trim();if(!name||!shop||!address){alert("নাম, দোকানের নাম ও ঠিকানা পূরণ করুন।");return}enterMarket({phone:currentAccount.phone,role:"seller",name,shop,address})};
+const previousAddOpen=$("addOpen").onclick;
+$("addOpen").onclick=()=>{if(currentAccount?.role!=="seller"){alert("শুধু দোকানদার পণ্য পোস্ট করতে পারবেন।");return}$("addForm").classList.add("show");$("addForm").scrollIntoView({behavior:"smooth",block:"start"})};
+const previousSubmit=$("addForm").onsubmit;
+$("addForm").onsubmit=e=>{if(currentAccount?.role!=="seller"){e.preventDefault();alert("শুধু দোকানদার পণ্য পোস্ট করতে পারবেন।");return}previousSubmit(e)};
+const originalRender=render;
+render=function(){if(currentAccount?.role!=="seller"){/* ক্রেতার জন্য পোস্ট বাটন ও ফর্ম গোপন */$("addOpen").style.display="none"}originalRender()};
+if(currentAccount?.phone&&["seller","customer"].includes(currentAccount.role)){ $("accountGate").style.display="none";$("appShell").style.display="block";applyRole();render(); }
 </script>
-</body>
-</html>
+</div>
+</body></html>
